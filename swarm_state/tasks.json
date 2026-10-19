@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "project": "hermes-swarm-core",
+  "last_updated": "2026-10-19T08:14:00Z",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Initialiser prosjektarkitektur, config og swarm state",
+      "assigned_to": "AGY",
+      "status": "completed",
+      "priority": "critical",
+      "deliverables": ["README.md", "SWARM_RULES.md", "tasks.json", ".gitignore"]
+    },
+    {
+      "id": "TASK-002",
+      "title": "Bygge minne-adapter (Honcho / SQLite persistent storage)",
+      "assigned_to": "Codex",
+      "status": "pending",
+      "priority": "high",
+      "deliverables": ["core/memory/base.py", "core/memory/sqlite_store.py", "tests/test_memory.py"]
+    },
+    {
+      "id": "TASK-003",
+      "title": "Implementere Telegram Topic Router & iMessage Gateway Interface",
+      "assigned_to": "Hermes",
+      "status": "pending",
+      "priority": "high",
+      "deliverables": ["core/gateways/telegram_router.py", "core/gateways/imessage_gateway.py"]
+    },
+    {
+      "id": "TASK-004",
+      "title": "Utvikle Content Octopus modul (Video/Audio til multi-plattform innhold)",
+      "assigned_to": "Grokbot",
+      "status": "pending",
+      "priority": "medium",
+      "deliverables": ["modules/content/octopus.py", "modules/content/carousels.py"]
+    },
+    {
+      "id": "TASK-005",
+      "title": "Implementere Firecrawl Scraper & Lead Generation modul",
+      "assigned_to": "Hermes",
+      "status": "pending",
+      "priority": "medium",
+      "deliverables": ["modules/scraper/firecrawl_client.py", "modules/scraper/lead_extractor.py"]
+    },
+    {
+      "id": "TASK-006",
+      "title": "Autonom Cron Scheduler & Nattlig Arbeidsløkke",
+      "assigned_to": "AGY",
+      "status": "pending",
+      "priority": "high",
+      "deliverables": ["core/scheduler/cron_loop.py", "core/scheduler/turn_budget.py"]
+    }
+  ]
+}

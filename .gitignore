@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+env/
+venv/
+ENV/
+
+# Swarm runtimes & logs
+*.log
+.ai_state_log.md
+.cache/
+downloads/
+temp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
