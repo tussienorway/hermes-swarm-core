@@ -30,10 +30,15 @@
     {
       "id": "TASK-004",
       "title": "Utvikle Content Octopus modul (Video/Audio til multi-plattform innhold)",
-      "assigned_to": "Grokbot",
-      "status": "pending",
+      "assigned_to": "AGY & Grokbot",
+      "status": "completed",
       "priority": "medium",
-      "deliverables": ["modules/content/octopus.py", "modules/content/carousels.py"]
+      "deliverables": [
+        "modules/content/octopus.py",
+        "modules/content/carousels.py",
+        "modules/content/__init__.py",
+        "tests/test_content.py"
+      ]
     },
     {
       "id": "TASK-005",
