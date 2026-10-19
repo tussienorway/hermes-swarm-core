@@ -13,8 +13,16 @@ from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
 import re
 import os
+import sys
 import json
 import argparse
+
+# Ensure project root is in sys.path when executed directly as a script
+_CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.abspath(os.path.join(_CURRENT_DIR, "..", ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 from modules.content.carousels import CarouselGenerator, CarouselDeck
 
 
@@ -160,15 +168,38 @@ class ContentOctopus:
             action_items=actions
         )
 
+    def _fetch_youtube_title(self, url: str) -> Optional[str]:
+        """Attempt to fetch real video title via YouTube oEmbed without external dependencies."""
+        try:
+            import urllib.request
+            import urllib.error
+            oembed_url = f"https://www.youtube.com/oembed?url={url}&format=json"
+            req = urllib.request.Request(oembed_url, headers={"User-Agent": "HermesSwarm/1.0"})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return data.get("title")
+        except urllib.error.HTTPError as err:
+            err.close()
+            return None
+        except Exception:
+            return None
+
     def process_youtube_url(self, url: str, fallback_title: str = "Video Ingestion") -> RepurposedContentBundle:
-        """Processes YouTube URL. In standalone/offline mode, extracts video metadata/slug."""
+        """Processes YouTube URL. Attempts online oEmbed title discovery with offline fallback."""
         # Extract video slug or ID
         match = re.search(r"(?:v=|\/)([0-9A-Za-z_-]{11})", url)
         video_id = match.group(1) if match else "unknown_video"
-        title = f"{fallback_title} ({video_id})"
+
+        # Attempt to get real video title
+        fetched_title = self._fetch_youtube_title(url)
+        if fetched_title:
+            title = f"{fetched_title} ({video_id})"
+        else:
+            title = f"{fallback_title} ({video_id})"
         
         mock_transcript = (
             f"Autonomous multi-agent orchestration for video source {video_id}. "
+            f"Key insights extracted from {title}. "
             "Continuous ingestion enables automated pipeline execution without human intervention. "
             "Structured outputs bridge the gap between media raw data and social platform distribution. "
             "Zero human bottlenecks ensure uninterrupted production flow."

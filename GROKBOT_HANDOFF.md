@@ -30,16 +30,16 @@ The engine has been built, verified, and integrated into the repository. When AG
   - 💼 **Executive LinkedIn Long-Form Post** (with core pillars and hashtags)
   - 📊 **5-7 Slide Visual Carousel Outline**
   - 🎯 **Autonomous Action Items**
-- **Standalone CLI Runner**: Can be executed directly by any agent or subprocess:
+- **Standalone CLI Runner**: Can be executed directly as a module or script by any agent or subprocess:
   ```powershell
-  python -m modules.content.octopus --title "Your Topic"
+  python modules/content/octopus.py --title "Your Topic"
   python -m modules.content.octopus --input path/to/transcript.txt --output output.md
   python -m modules.content.octopus --url "https://www.youtube.com/watch?v=..." --output bundle.json
   ```
 
 ### 3. `tests/test_content.py`
-- Test suite with 6 tests verifying slide generation, serialization, transcript processing, YouTube URL extraction, and edge-case handling.
-- Verified passing 100% via `python -m unittest discover -s tests -p "test_*.py"`.
+- Test suite with 8 tests verifying slide generation, serialization, transcript processing, YouTube URL extraction, online oEmbed title fetching, offline fallback handling, and standalone CLI output file writing.
+- Verified passing 100% via `python -W error -m unittest discover -s tests -p "test_*.py"`.
 
 ---
 

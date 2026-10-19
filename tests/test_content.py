@@ -119,6 +119,35 @@ class TestContentOctopus(unittest.TestCase):
         self.assertGreater(len(bundle.x_thread), 0)
         self.assertGreater(len(bundle.key_hooks), 0)
 
+    def test_youtube_offline_or_invalid_fallback(self):
+        bundle = self.engine.process_youtube_url("https://example.com/invalid_video", fallback_title="Offline Video")
+        self.assertEqual(bundle.source_type, "url")
+        self.assertIn("Offline Video", bundle.source_title)
+
+    def test_cli_execution_with_output_file(self):
+        import subprocess
+        import sys
+        with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tmp:
+            tmp_path = tmp.name
+
+        try:
+            cmd = [
+                sys.executable,
+                os.path.join(os.path.dirname(__file__), "..", "modules", "content", "octopus.py"),
+                "--title", "CLI Smoke Test",
+                "--output", tmp_path
+            ]
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, f"CLI failed: {result.stderr}")
+            self.assertTrue(os.path.exists(tmp_path))
+            with open(tmp_path, "r", encoding="utf-8") as f:
+                saved = json.load(f)
+            self.assertEqual(saved["source_title"], "CLI Smoke Test")
+            self.assertIn("carousel", saved)
+        finally:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+
 
 if __name__ == "__main__":
     unittest.main()
