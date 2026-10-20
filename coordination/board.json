@@ -43,6 +43,23 @@
       "state": "observed",
       "updated_at": "2026-10-20T16:51:05.383721Z",
       "expires_at": "2026-10-20T20:51:05.383721Z"
+    },
+    {
+      "id": "observed-content",
+      "owner": "external-content-worker-unconfirmed",
+      "repo": "tussienorway/hermes-swarm-core",
+      "branch": "main",
+      "host": "tussie",
+      "checkout": "c:/users/auste/projects/hermes-swarm-core",
+      "task": "content-work-preservation",
+      "paths": [
+        "modules/content",
+        "tests/test_content.py"
+      ],
+      "resources": [],
+      "state": "observed",
+      "updated_at": "2026-10-20T16:51:07.263058Z",
+      "expires_at": "2026-10-20T20:51:07.263058Z"
     }
   ],
   "notes": [],
@@ -92,6 +109,26 @@
         "state": "observed",
         "updated_at": "2026-10-20T16:51:05.383721Z",
         "expires_at": "2026-10-20T20:51:05.383721Z"
+      }
+    },
+    "5b712a39-f078-459f-89e6-a41c8cd07155": {
+      "at": "2026-10-20T16:51:07.710774Z",
+      "result": {
+        "id": "observed-content",
+        "owner": "external-content-worker-unconfirmed",
+        "repo": "tussienorway/hermes-swarm-core",
+        "branch": "main",
+        "host": "tussie",
+        "checkout": "c:/users/auste/projects/hermes-swarm-core",
+        "task": "content-work-preservation",
+        "paths": [
+          "modules/content",
+          "tests/test_content.py"
+        ],
+        "resources": [],
+        "state": "observed",
+        "updated_at": "2026-10-20T16:51:07.263058Z",
+        "expires_at": "2026-10-20T20:51:07.263058Z"
       }
     }
   }
