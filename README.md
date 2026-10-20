@@ -25,4 +25,4 @@ Inspirert av arkitekturen i *Hermes Agent Masterclass*:
 Agenter opererer etter reglene i [`SWARM_RULES.md`](./SWARM_RULES.md):
 1. **Oppgaver administreres i `swarm_state/tasks.json`:** Agenter plukker neste oppgave, oppdaterer status (`in_progress` -> `completed`), og logger endringer.
 2. **Automatisk verifisering:** Koden skal testes og verifiseres før oppgaver markeres som ferdige.
-3. **Konfliktløsning:** Hvis to agenter endrer samme modul, vinner løsningen som består automatiserte tester og følger systemarkitekturen. Ingen stopp for manuell godkjenning av trivielle avgjørelser.
+3. **Konfliktforebygging:** Bruk [den felles post-it-tavlen](coordination/README.md) før skriving. Egen branch/checkout og atomiske reservasjoner hindrer dobbeltarbeid. En integrator gjennomgår PR-er og avklarer overlapp; beståtte tester gir ingen rett til å overskrive andres arbeid.
