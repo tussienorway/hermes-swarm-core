@@ -2,7 +2,54 @@
   "schema_version": 1,
   "paused": false,
   "pause_reason": "",
-  "claims": [],
+  "claims": [
+    {
+      "id": "coord-20261020",
+      "owner": "codex-01a12109",
+      "repo": "tussienorway/hermes-swarm-core",
+      "branch": "codex/agent-coordination",
+      "host": "tussie",
+      "checkout": "c:/users/auste/projects/hermes-agent-coordination",
+      "task": "agent-coordination",
+      "paths": [
+        ".github/workflows/coordination-tests.yml",
+        "agents.md",
+        "coordination",
+        "readme.md",
+        "swarm_rules.md",
+        "tests/test_coordination.py"
+      ],
+      "resources": [],
+      "state": "active",
+      "updated_at": "2026-10-20T16:51:03.491836Z",
+      "expires_at": "2026-10-20T20:51:03.491836Z"
+    }
+  ],
   "notes": [],
-  "receipts": {}
+  "receipts": {
+    "e534dd14-3b1d-4df1-8a0a-afb71a4f0974": {
+      "at": "2026-10-20T16:51:04.104346Z",
+      "result": {
+        "id": "coord-20261020",
+        "owner": "codex-01a12109",
+        "repo": "tussienorway/hermes-swarm-core",
+        "branch": "codex/agent-coordination",
+        "host": "tussie",
+        "checkout": "c:/users/auste/projects/hermes-agent-coordination",
+        "task": "agent-coordination",
+        "paths": [
+          ".github/workflows/coordination-tests.yml",
+          "agents.md",
+          "coordination",
+          "readme.md",
+          "swarm_rules.md",
+          "tests/test_coordination.py"
+        ],
+        "resources": [],
+        "state": "active",
+        "updated_at": "2026-10-20T16:51:03.491836Z",
+        "expires_at": "2026-10-20T20:51:03.491836Z"
+      }
+    }
+  }
 }
