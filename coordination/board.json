@@ -128,8 +128,8 @@
         "tussie/hermes-runtime",
         "tussie/inference"
       ],
-      "state": "active",
-      "updated_at": "2026-10-20T23:01:18.433220Z",
+      "state": "released",
+      "updated_at": "2026-10-20T23:05:52.858195Z",
       "expires_at": "2026-10-21T00:01:18.433220Z"
     }
   ],
@@ -380,6 +380,26 @@
         ],
         "state": "active",
         "updated_at": "2026-10-20T23:01:18.433220Z",
+        "expires_at": "2026-10-21T00:01:18.433220Z"
+      }
+    },
+    "0c4efa14-3e21-4649-be06-7139be68a382": {
+      "at": "2026-10-20T23:05:52.858208Z",
+      "result": {
+        "id": "local-recall-model-20261021",
+        "owner": "codex-local-01a1182c",
+        "repo": "nousresearch/hermes-agent",
+        "branch": "HEAD",
+        "host": "tussie",
+        "checkout": "c:/users/auste/appdata/local/hermes/hermes-agent",
+        "task": "synthetic-local-recall-model-proof",
+        "paths": [],
+        "resources": [
+          "tussie/hermes-runtime",
+          "tussie/inference"
+        ],
+        "state": "released",
+        "updated_at": "2026-10-20T23:05:52.858195Z",
         "expires_at": "2026-10-21T00:01:18.433220Z"
       }
     }
