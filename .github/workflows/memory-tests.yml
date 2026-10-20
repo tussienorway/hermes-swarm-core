@@ -1,0 +1,22 @@
+name: Memory adapter tests
+on:
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'tests/test_memory.py'
+      - '.github/workflows/memory-tests.yml'
+permissions:
+  contents: read
+jobs:
+  memory:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -W error -m unittest discover -s tests -p "test_memory.py" -v
