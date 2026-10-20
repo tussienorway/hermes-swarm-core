@@ -60,6 +60,23 @@
       "state": "observed",
       "updated_at": "2026-10-20T16:51:07.263058Z",
       "expires_at": "2026-10-20T20:51:07.263058Z"
+    },
+    {
+      "id": "observed-runtime",
+      "owner": "codex-local-01a1182c",
+      "repo": "tussienorway/hermes-unsensoured-raid",
+      "branch": "runtime/lokal",
+      "host": "tussie",
+      "checkout": "c:/users/auste/documents/codex/2026-10-07/windows-powershell-copyright-c-microsoft-corporation",
+      "task": "existing-local-hermes-runtime",
+      "paths": [],
+      "resources": [
+        "tussie/hermes-runtime",
+        "tussie/inference"
+      ],
+      "state": "observed",
+      "updated_at": "2026-10-20T16:51:08.907990Z",
+      "expires_at": "2026-10-20T20:51:08.907990Z"
     }
   ],
   "notes": [],
@@ -129,6 +146,26 @@
         "state": "observed",
         "updated_at": "2026-10-20T16:51:07.263058Z",
         "expires_at": "2026-10-20T20:51:07.263058Z"
+      }
+    },
+    "2fa4c14b-fff2-4bb5-a7a6-311dddde0182": {
+      "at": "2026-10-20T16:51:09.341849Z",
+      "result": {
+        "id": "observed-runtime",
+        "owner": "codex-local-01a1182c",
+        "repo": "tussienorway/hermes-unsensoured-raid",
+        "branch": "runtime/lokal",
+        "host": "tussie",
+        "checkout": "c:/users/auste/documents/codex/2026-10-07/windows-powershell-copyright-c-microsoft-corporation",
+        "task": "existing-local-hermes-runtime",
+        "paths": [],
+        "resources": [
+          "tussie/hermes-runtime",
+          "tussie/inference"
+        ],
+        "state": "observed",
+        "updated_at": "2026-10-20T16:51:08.907990Z",
+        "expires_at": "2026-10-20T20:51:08.907990Z"
       }
     }
   }
