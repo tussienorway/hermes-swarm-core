@@ -20,8 +20,8 @@
         "tests/test_coordination.py"
       ],
       "resources": [],
-      "state": "active",
-      "updated_at": "2026-10-20T16:51:03.491836Z",
+      "state": "released",
+      "updated_at": "2026-10-20T16:55:33.554693Z",
       "expires_at": "2026-10-20T20:51:03.491836Z"
     },
     {
@@ -243,6 +243,30 @@
         "owner": "codex-01a12109",
         "at": "2026-10-20T16:55:31.427563Z",
         "text": "Coordination implementation ready in PR #2, commit 85c29b3. 24 local tests and read-only review passed; live overlap probe rejected without board change. GitHub CI startup_failure with zero jobs; cause unknown, no merge. Scoped notifications delivered to cloud TASK-002/website worker and existing local Hermes worker; adoption not confirmed. Own editing finished; releasing coordination claim. Existing observed reservations remain until explicit owner handoff."
+      }
+    },
+    "c067ae7b-0dc8-4e13-a940-27c76c522007": {
+      "at": "2026-10-20T16:55:33.554708Z",
+      "result": {
+        "id": "coord-20261020",
+        "owner": "codex-01a12109",
+        "repo": "tussienorway/hermes-swarm-core",
+        "branch": "codex/agent-coordination",
+        "host": "tussie",
+        "checkout": "c:/users/auste/projects/hermes-agent-coordination",
+        "task": "agent-coordination",
+        "paths": [
+          ".github/workflows/coordination-tests.yml",
+          "agents.md",
+          "coordination",
+          "readme.md",
+          "swarm_rules.md",
+          "tests/test_coordination.py"
+        ],
+        "resources": [],
+        "state": "released",
+        "updated_at": "2026-10-20T16:55:33.554693Z",
+        "expires_at": "2026-10-20T20:51:03.491836Z"
       }
     }
   }
