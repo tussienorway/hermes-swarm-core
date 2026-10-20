@@ -23,6 +23,26 @@
       "state": "active",
       "updated_at": "2026-10-20T16:51:03.491836Z",
       "expires_at": "2026-10-20T20:51:03.491836Z"
+    },
+    {
+      "id": "observed-task002",
+      "owner": "codex-cloud-01a15a26",
+      "repo": "tussienorway/hermes-swarm-core",
+      "branch": "codex/sqlite-memory-20261020",
+      "host": "durable",
+      "checkout": "/workspace/scratch/8f9884ba876b",
+      "task": "TASK-002",
+      "paths": [
+        ".github/workflows/memory-tests.yml",
+        ".gitignore",
+        "core",
+        "swarm_state/tasks.json",
+        "tests/test_memory.py"
+      ],
+      "resources": [],
+      "state": "observed",
+      "updated_at": "2026-10-20T16:51:05.383721Z",
+      "expires_at": "2026-10-20T20:51:05.383721Z"
     }
   ],
   "notes": [],
@@ -49,6 +69,29 @@
         "state": "active",
         "updated_at": "2026-10-20T16:51:03.491836Z",
         "expires_at": "2026-10-20T20:51:03.491836Z"
+      }
+    },
+    "ebbd480f-30cc-42c7-a020-7245032f4942": {
+      "at": "2026-10-20T16:51:05.849349Z",
+      "result": {
+        "id": "observed-task002",
+        "owner": "codex-cloud-01a15a26",
+        "repo": "tussienorway/hermes-swarm-core",
+        "branch": "codex/sqlite-memory-20261020",
+        "host": "durable",
+        "checkout": "/workspace/scratch/8f9884ba876b",
+        "task": "TASK-002",
+        "paths": [
+          ".github/workflows/memory-tests.yml",
+          ".gitignore",
+          "core",
+          "swarm_state/tasks.json",
+          "tests/test_memory.py"
+        ],
+        "resources": [],
+        "state": "observed",
+        "updated_at": "2026-10-20T16:51:05.383721Z",
+        "expires_at": "2026-10-20T20:51:05.383721Z"
       }
     }
   }
