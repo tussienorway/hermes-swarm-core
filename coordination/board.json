@@ -74,8 +74,8 @@
         "tussie/hermes-runtime",
         "tussie/inference"
       ],
-      "state": "observed",
-      "updated_at": "2026-10-20T16:51:08.907990Z",
+      "state": "released",
+      "updated_at": "2026-10-20T22:55:06.144155Z",
       "expires_at": "2026-10-20T20:51:08.907990Z"
     },
     {
@@ -267,6 +267,26 @@
         "state": "released",
         "updated_at": "2026-10-20T16:55:33.554693Z",
         "expires_at": "2026-10-20T20:51:03.491836Z"
+      }
+    },
+    "c3c3be83-49fa-4a23-8191-00a00a9b166f": {
+      "at": "2026-10-20T22:55:06.144168Z",
+      "result": {
+        "id": "observed-runtime",
+        "owner": "codex-local-01a1182c",
+        "repo": "tussienorway/hermes-swarm-core",
+        "branch": "observed/local-runtime-no-source-claim",
+        "host": "tussie",
+        "checkout": "c:/users/auste/documents/codex/2026-10-07/windows-powershell-copyright-c-microsoft-corporation",
+        "task": "existing-local-hermes-runtime",
+        "paths": [],
+        "resources": [
+          "tussie/hermes-runtime",
+          "tussie/inference"
+        ],
+        "state": "released",
+        "updated_at": "2026-10-20T22:55:06.144155Z",
+        "expires_at": "2026-10-20T20:51:08.907990Z"
       }
     }
   }
