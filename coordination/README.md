@@ -87,6 +87,8 @@ python -m unittest discover -s tests -p test_coordination.py -v
 
 Testene dekker samtidige krav, konflikt ved forelder/barn-prefixer og Windows-case, eierskap til branch/checkout, inference på tvers av repoer, utløp, pause, observasjon/adopsjon, feil SHA, tvetydig timeout og CLI-feilkoder. De bruker syntetiske metadata uten nettverk eller modeller.
 
+Ved publisering 20. oktober bestod 24 lokale tester og et overlappende krav mot den faktiske tavlen ble avvist uten endring av fil-SHA. GitHub Actions kunne ikke starte: `startup_failure`, null jobber, path `BuildFailed`; nærmere årsak er ikke tilgjengelig i API-diagnostikken. Dette gjelder også push/PR-oppstart og er ikke en grønn CI-kjøring. Se `development_log.jsonl` for bevis og oppfølging.
+
 ## Inspirasjon og API-grunnlag
 
 - [Anthropic: Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler), 5. februar 2026: små oppgavelåsefiler og separate arbeidskopier. Dette er eksempelet som ligner brukerens beskrivelse av post-it-lapper; det er ikke identifisert som en OpenAI/Hugging Face-hendelse.
