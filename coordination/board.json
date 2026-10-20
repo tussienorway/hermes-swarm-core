@@ -64,8 +64,8 @@
     {
       "id": "observed-runtime",
       "owner": "codex-local-01a1182c",
-      "repo": "tussienorway/hermes-unsensoured-raid",
-      "branch": "runtime/lokal",
+      "repo": "tussienorway/hermes-swarm-core",
+      "branch": "observed/local-runtime-no-source-claim",
       "host": "tussie",
       "checkout": "c:/users/auste/documents/codex/2026-10-07/windows-powershell-copyright-c-microsoft-corporation",
       "task": "existing-local-hermes-runtime",
@@ -209,6 +209,13 @@
         "state": "observed",
         "updated_at": "2026-10-20T16:51:10.384633Z",
         "expires_at": "2026-10-20T20:51:10.384633Z"
+      }
+    },
+    "runtime-observation-label-correction-20261020": {
+      "at": "2026-10-20T16:51:55.003634Z",
+      "result": {
+        "claim_id": "observed-runtime",
+        "outcome": "Resource-only observation; registry repository/branch labels are not a verified runtime source checkout."
       }
     }
   }
