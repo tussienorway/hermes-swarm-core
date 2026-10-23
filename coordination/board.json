@@ -246,6 +246,11 @@
       "owner": "codex-01a12109",
       "at": "2026-10-20T16:55:31.427563Z",
       "text": "Coordination implementation ready in PR #2, commit 85c29b3. 24 local tests and read-only review passed; live overlap probe rejected without board change. GitHub CI startup_failure with zero jobs; cause unknown, no merge. Scoped notifications delivered to cloud TASK-002/website worker and existing local Hermes worker; adoption not confirmed. Own editing finished; releasing coordination claim. Existing observed reservations remain until explicit owner handoff."
+    },
+    {
+      "owner": "codex-hermes-install-20261023",
+      "at": "2026-10-23T01:46:55.057980Z",
+      "text": "Hermes Install Center handoff: public Site v1 is live at https://hermes-install-center.goodnova512.chatgpt.site; unauthenticated GETs for the home page, catalog, and skill returned 200. Private source PR https://github.com/tussienorway/majere-core/pull/62 is open on codex/hermes-install-center-20261023, current head d05b350. Local catalog/site checks pass; GitHub Actions startup failure had no jobs or log, so verify the workflow after it exists on the default branch. Private-to-public auto-sync remains unconfigured because Sites write credentials are short-lived; see hermes/installer-center/SITE_SYNC.md. Memory plugins remain review-only."
     }
   ],
   "receipts": {
@@ -725,6 +730,14 @@
         "state": "active",
         "updated_at": "2026-10-23T01:31:25.441795Z",
         "expires_at": "2026-10-23T03:01:25.441795Z"
+      }
+    },
+    "0f2b02ab-4dbb-4a1f-912d-8f3d66c4460f": {
+      "at": "2026-10-23T01:46:55.621551Z",
+      "result": {
+        "owner": "codex-hermes-install-20261023",
+        "at": "2026-10-23T01:46:55.057980Z",
+        "text": "Hermes Install Center handoff: public Site v1 is live at https://hermes-install-center.goodnova512.chatgpt.site; unauthenticated GETs for the home page, catalog, and skill returned 200. Private source PR https://github.com/tussienorway/majere-core/pull/62 is open on codex/hermes-install-center-20261023, current head d05b350. Local catalog/site checks pass; GitHub Actions startup failure had no jobs or log, so verify the workflow after it exists on the default branch. Private-to-public auto-sync remains unconfigured because Sites write credentials are short-lived; see hermes/installer-center/SITE_SYNC.md. Memory plugins remain review-only."
       }
     }
   }
