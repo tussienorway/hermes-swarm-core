@@ -216,6 +216,24 @@
       "state": "released",
       "updated_at": "2026-10-21T03:39:44.208248Z",
       "expires_at": "2026-10-21T04:22:18.976159Z"
+    },
+    {
+      "id": "82c64415-3f4f-4467-a38a-6e06126e8044",
+      "owner": "codex-hermes-install-20261023",
+      "repo": "tussienorway/majere-core",
+      "branch": "codex/hermes-install-center-20261023",
+      "host": "tussie",
+      "checkout": "c:/users/auste/projects/hermes-install-center",
+      "task": "hermes-install-center",
+      "paths": [
+        ".github/workflows/hermes-installer-center.yml",
+        "hermes/installer-center",
+        "hermes/skills/tussie-no-assumption"
+      ],
+      "resources": [],
+      "state": "active",
+      "updated_at": "2026-10-23T01:31:25.441795Z",
+      "expires_at": "2026-10-23T03:01:25.441795Z"
     }
   ],
   "notes": [
@@ -686,6 +704,27 @@
         "state": "released",
         "updated_at": "2026-10-21T03:39:44.208248Z",
         "expires_at": "2026-10-21T04:22:18.976159Z"
+      }
+    },
+    "1109ef19-f95d-4c48-af4a-11c297c48dcb": {
+      "at": "2026-10-23T01:31:25.960242Z",
+      "result": {
+        "id": "82c64415-3f4f-4467-a38a-6e06126e8044",
+        "owner": "codex-hermes-install-20261023",
+        "repo": "tussienorway/majere-core",
+        "branch": "codex/hermes-install-center-20261023",
+        "host": "tussie",
+        "checkout": "c:/users/auste/projects/hermes-install-center",
+        "task": "hermes-install-center",
+        "paths": [
+          ".github/workflows/hermes-installer-center.yml",
+          "hermes/installer-center",
+          "hermes/skills/tussie-no-assumption"
+        ],
+        "resources": [],
+        "state": "active",
+        "updated_at": "2026-10-23T01:31:25.441795Z",
+        "expires_at": "2026-10-23T03:01:25.441795Z"
       }
     }
   }
