@@ -6,6 +6,7 @@ ready for LinkedIn PDF carousel documents or Instagram slide decks.
 
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
+import re
 import json
 
 
@@ -28,12 +29,16 @@ class CarouselDeck:
     slides: List[CarouselSlide] = field(default_factory=list)
     aspect_ratio: str = "4:5"  # 4:5 for IG/LinkedIn document standard
 
+    @property
+    def slide_count(self) -> int:
+        return len(self.slides)
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "title": self.title,
             "target_platform": self.target_platform,
             "aspect_ratio": self.aspect_ratio,
-            "slide_count": len(self.slides),
+            "slide_count": self.slide_count,
             "slides": [s.to_dict() for s in self.slides]
         }
 
@@ -83,17 +88,26 @@ class CarouselGenerator:
 
         # Core insight slides (up to max_slides - 2 for cover and CTA)
         allowed_content_slots = max(1, max_slides - 2)
-        selected_insights = insights[:allowed_content_slots]
+        active_insights = [i for i in insights if i and i.strip()] if insights else []
+        if not active_insights:
+            active_insights = ["Autonomous swarms require persistent memory and continuous execution checkpoints."]
+
+        selected_insights = active_insights[:allowed_content_slots]
         
         for idx, insight in enumerate(selected_insights, start=2):
             # Layout variation for visual engagement
-            layout = "content"
-            if idx % 3 == 0:
+            if idx == 2:
+                layout = "content"
+            elif idx % 3 == 0:
                 layout = "quote"
             elif idx % 2 == 0:
                 layout = "stat"
+            else:
+                layout = "content"
 
-            sentences = [s.strip() for s in insight.split(".") if s.strip()]
+            # Safe regex sentence splitting preserving decimals (e.g. 1.5, v2.0)
+            raw_chunks = re.split(r"(?<=[.!?])\s+", insight.strip())
+            sentences = [s.strip().rstrip(".!?").strip() for s in raw_chunks if s.strip()]
             headline = sentences[0] if sentences else f"Step {idx - 1}: Core Principle"
             body = sentences[1:] if len(sentences) > 1 else ["Execute deterministically with verified agent checkpoints."]
 

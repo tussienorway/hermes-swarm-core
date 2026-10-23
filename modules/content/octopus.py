@@ -83,11 +83,81 @@ class ContentOctopus:
         self.brand_voice = brand_voice
         self.carousel_gen = CarouselGenerator(default_platform="linkedin")
 
+    def _clean_transcript_text(self, text: str) -> str:
+        """Strip VTT/SRT headers, cues, timestamps, and XML tags from text."""
+        # Clean WEBVTT header line
+        cleaned = re.sub(r"(?i)\bWEBVTT\b.*?\n", " ", text)
+        # Clean VTT/SRT timestamp ranges e.g. 00:00:01.000 --> 00:00:04.000 or 00:01:23,456 --> 00:01:26,789
+        cleaned = re.sub(
+            r"\b\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?\s*-->\s*\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?\b",
+            " ",
+            cleaned,
+        )
+        # Clean standalone timestamps e.g. 00:01:23 or 00:00:12,345
+        cleaned = re.sub(r"\b\d{1,2}:\d{2}:\d{2}(?:[.,]\d{1,3})?\b", " ", cleaned)
+        # Clean standalone cue numbers on their own lines
+        cleaned = re.sub(r"(?m)^\s*\d+\s*$", " ", cleaned)
+        # Clean HTML/XML tags often found in caption files
+        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+        # Normalize whitespace
+        return re.sub(r"\s+", " ", cleaned).strip()
+
     def _extract_core_sentences(self, text: str) -> List[str]:
-        """Cleans and extracts non-trivial declarative statements."""
-        clean_text = re.sub(r"\s+", " ", text).strip()
-        sentences = [s.strip() for s in re.split(r"[.!?]+", clean_text) if len(s.strip()) > 15]
+        """Cleans and extracts non-trivial declarative statements without corrupting decimals."""
+        clean_text = self._clean_transcript_text(text)
+        if not clean_text:
+            return []
+
+        # Split sentences safely without corrupting numbers like 1.5, v2.0, or 99.9%
+        # Lookbehind requires sentence-ending punctuation followed by whitespace and capital, digit, or quote
+        raw_sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÆØÅ\d\"'])", clean_text)
+        sentences = []
+        for s in raw_sentences:
+            s_clean = s.strip().rstrip(".!?").strip()
+            if len(s_clean) > 15:
+                sentences.append(s_clean)
+
+        # Word grouping fallback if text has no punctuation and is long
+        if len(sentences) <= 1 and len(clean_text) > 150:
+            words = clean_text.split()
+            chunk_size = 20
+            chunked = []
+            for i in range(0, len(words), chunk_size):
+                chunk = " ".join(words[i : i + chunk_size]).strip().rstrip(".!?").strip()
+                if len(chunk) > 15:
+                    chunked.append(chunk)
+            if chunked:
+                sentences = chunked
+
         return sentences
+
+    def _sample_distributed_sentences(self, sentences: List[str], count: int = 5) -> List[str]:
+        """Distribute / sample sentences evenly across the full transcript length.
+
+        Ensures the beginning, intermediate stages (25%, 50%, 75%), and end
+        of long transcripts are represented rather than just the first few sentences.
+        """
+        if not sentences:
+            return []
+        n = len(sentences)
+        if n <= count:
+            return list(sentences)
+
+        indices = [int(round(i * (n - 1) / (count - 1))) for i in range(count)]
+        unique_indices = []
+        for idx in indices:
+            if idx not in unique_indices:
+                unique_indices.append(idx)
+
+        if len(unique_indices) < count:
+            for i in range(n):
+                if i not in unique_indices:
+                    unique_indices.append(i)
+                if len(unique_indices) == count:
+                    break
+            unique_indices.sort()
+
+        return [sentences[i] for i in unique_indices]
 
     def _extract_hooks(self, title: str, core_points: List[str]) -> List[str]:
         """Extracts punchy, counter-intuitive hooks."""
@@ -97,27 +167,51 @@ class ContentOctopus:
             hooks.append(f"Stop doing {title.lower()} manually. Let autonomous agents run the engine instead.")
 
         for pt in core_points[:3]:
-            hooks.append(f"Why this changes everything: {pt.strip()}.")
-            hooks.append(f"Unpopular opinion: {pt.strip()}.")
+            clean_pt = pt.strip().rstrip(".!?").strip()
+            hooks.append(f"Why this changes everything: {clean_pt}.")
+            hooks.append(f"Unpopular opinion: {clean_pt}.")
 
         return hooks[:5]
 
     def _generate_x_thread(self, title: str, points: List[str]) -> List[str]:
-        """Generates a cohesive, viral X / Twitter thread."""
+        """Generates a cohesive, viral X / Twitter thread strictly within 280 chars per tweet."""
         thread = []
         # Hook tweet
-        thread.append(
-            f"Here is how autonomous AI swarms conquer {title.lower()} without burning hours on manual work 🧵👇"
-        )
-        
-        # Body tweets
-        for i, pt in enumerate(points[:5], 1):
-            thread.append(f"{i}/ {pt.strip()}.\n\nFocus on verified execution rather than human coordination bottlenecks.")
+        hook = f"Here is how autonomous AI swarms conquer {title.lower()} without burning hours on manual work 🧵👇"
+        if len(hook) > 280:
+            hook = hook[:277].rstrip() + "..."
+        thread.append(hook)
+
+        total_points = len(points)
+        # Body tweets with harmonized numbering and 280-char strict cap
+        for i, pt in enumerate(points, 1):
+            prefix = f"{i}/{total_points} "
+            suffix = "\n\nFocus on verified execution rather than human coordination bottlenecks."
+            clean_pt = pt.strip().rstrip(".!?").strip()
+
+            overhead = len(prefix) + len(suffix) + 1  # 1 for trailing period
+            max_pt_len = 280 - overhead
+            if len(clean_pt) > max_pt_len:
+                clean_pt = clean_pt[: max_pt_len - 3].rstrip() + "..."
+                tweet = f"{prefix}{clean_pt}{suffix}"
+            else:
+                tweet = f"{prefix}{clean_pt}.{suffix}"
+
+            if len(tweet) > 280:
+                tweet = tweet[:277].rstrip() + "..."
+            thread.append(tweet)
 
         # CTA tweet
-        thread.append(
-            f"TL;DR:\n- Automate the pipeline\n- Let agents execute\n- Zero human friction\n\nIf you found this valuable, follow for more autonomous multi-agent engineering."
+        cta = (
+            "TL;DR:\n"
+            "- Automate the pipeline\n"
+            "- Let agents execute\n"
+            "- Zero human friction\n\n"
+            "If you found this valuable, follow for more autonomous multi-agent engineering."
         )
+        if len(cta) > 280:
+            cta = cta[:277].rstrip() + "..."
+        thread.append(cta)
         return thread
 
     def _generate_linkedin_post(self, title: str, summary: str, points: List[str]) -> str:
@@ -125,10 +219,11 @@ class ContentOctopus:
         lines = [
             f"The real bottleneck in scaling {title} is not capability — it is human coordination.\n",
             summary,
-            "\nHere are the core pillars to execute autonomously:\n"
+            "\nHere are the core pillars to execute autonomously:\n",
         ]
         for pt in points[:4]:
-            lines.append(f"🔹 {pt.strip()}")
+            clean_pt = pt.strip().rstrip(".!?").strip()
+            lines.append(f"🔹 {clean_pt}")
 
         lines.append("\nWhen you replace manual tasks with autonomous agent loops, turnaround time drops to zero.")
         lines.append("\nWhat is your biggest operational bottleneck right now? Let's discuss in the comments.")
@@ -141,20 +236,25 @@ class ContentOctopus:
         if not sentences:
             sentences = ["Autonomous systems require persistent memory and continuous execution."]
 
-        summary = f"{sentences[0]}. {sentences[1] if len(sentences) > 1 else 'Autonomous execution minimizes human overhead.'}"
-        hooks = self._extract_hooks(title, sentences)
-        x_thread = self._generate_x_thread(title, sentences)
-        li_post = self._generate_linkedin_post(title, summary, sentences)
-        
+        if len(sentences) >= 2:
+            summary = f"{sentences[0]}. {sentences[-1]}."
+        else:
+            summary = f"{sentences[0]}. Autonomous execution minimizes human overhead."
+
+        rep_points = self._sample_distributed_sentences(sentences, 5)
+        hooks = self._extract_hooks(title, rep_points)
+        x_thread = self._generate_x_thread(title, rep_points)
+        li_post = self._generate_linkedin_post(title, summary, rep_points)
+
         carousel_deck = self.carousel_gen.build_carousel_from_insights(
             topic=title,
-            insights=sentences[:5]
+            insights=rep_points,
         )
 
         actions = [
             f"Publish X thread on {title}",
             "Export carousel slide deck for LinkedIn document post",
-            "Store insights in swarm memory store for cross-agent retrieval"
+            "Store insights in swarm memory store for cross-agent retrieval",
         ]
 
         return RepurposedContentBundle(
@@ -165,14 +265,26 @@ class ContentOctopus:
             x_thread=x_thread,
             linkedin_post=li_post,
             carousel=carousel_deck.to_dict(),
-            action_items=actions
+            action_items=actions,
         )
+
+    def _extract_youtube_id(self, url: str) -> Optional[str]:
+        """Extract 11-char video ID from direct ID, standard URL, short link, or embed."""
+        clean = url.strip()
+        if re.fullmatch(r"[0-9A-Za-z_-]{11}", clean):
+            return clean
+        match = re.search(r"(?:v=|\/|youtu\.be\/|embed\/|shorts\/|^)([0-9A-Za-z_-]{11})(?:[?&#]|$)", clean)
+        if match:
+            return match.group(1)
+        match = re.search(r"[0-9A-Za-z_-]{11}", clean)
+        return match.group(0) if match else None
 
     def _fetch_youtube_title(self, url: str) -> Optional[str]:
         """Attempt to fetch real video title via YouTube oEmbed without external dependencies."""
         try:
             import urllib.request
             import urllib.error
+
             oembed_url = f"https://www.youtube.com/oembed?url={url}&format=json"
             req = urllib.request.Request(oembed_url, headers={"User-Agent": "HermesSwarm/1.0"})
             with urllib.request.urlopen(req, timeout=3) as resp:
@@ -184,11 +296,29 @@ class ContentOctopus:
         except Exception:
             return None
 
+    def _fetch_youtube_transcript(self, video_id: str) -> Optional[str]:
+        """Fetch transcript using youtube-transcript-api 1.2.4 with clean fallback."""
+        try:
+            from youtube_transcript_api import YouTubeTranscriptApi
+
+            transcript_obj = YouTubeTranscriptApi().fetch(video_id)
+            snippets = []
+            for snippet in transcript_obj:
+                # In 1.2.4 snippets are FetchedTranscriptSnippet dataclasses, fallback to dict if needed
+                text = getattr(snippet, "text", None)
+                if text is None and isinstance(snippet, dict):
+                    text = snippet.get("text", "")
+                if text:
+                    snippets.append(str(text).strip())
+            if snippets:
+                return " ".join(snippets)
+            return None
+        except (ImportError, Exception):
+            return None
+
     def process_youtube_url(self, url: str, fallback_title: str = "Video Ingestion") -> RepurposedContentBundle:
-        """Processes YouTube URL. Attempts online oEmbed title discovery with offline fallback."""
-        # Extract video slug or ID
-        match = re.search(r"(?:v=|\/)([0-9A-Za-z_-]{11})", url)
-        video_id = match.group(1) if match else "unknown_video"
+        """Processes YouTube URL. Attempts online title and transcript discovery with offline fallback."""
+        video_id = self._extract_youtube_id(url) or "unknown_video"
 
         # Attempt to get real video title
         fetched_title = self._fetch_youtube_title(url)
@@ -196,15 +326,22 @@ class ContentOctopus:
             title = f"{fetched_title} ({video_id})"
         else:
             title = f"{fallback_title} ({video_id})"
-        
-        mock_transcript = (
-            f"Autonomous multi-agent orchestration for video source {video_id}. "
-            f"Key insights extracted from {title}. "
-            "Continuous ingestion enables automated pipeline execution without human intervention. "
-            "Structured outputs bridge the gap between media raw data and social platform distribution. "
-            "Zero human bottlenecks ensure uninterrupted production flow."
-        )
-        bundle = self.process_transcript(mock_transcript, title=title)
+
+        # Attempt to fetch real transcript, fall back to clean synthetic transcript
+        try:
+            raw_transcript = self._fetch_youtube_transcript(video_id)
+        except Exception:
+            raw_transcript = None
+        if not raw_transcript or not raw_transcript.strip():
+            raw_transcript = (
+                f"Autonomous multi-agent orchestration for video source {video_id}. "
+                f"Key insights extracted from {title}. "
+                "Continuous ingestion enables automated pipeline execution without human intervention. "
+                "Structured outputs bridge the gap between media raw data and social platform distribution. "
+                "Zero human bottlenecks ensure uninterrupted production flow."
+            )
+
+        bundle = self.process_transcript(raw_transcript, title=title)
         bundle.source_type = "url"
         return bundle
 
@@ -212,8 +349,14 @@ class ContentOctopus:
 def run_cli():
     """CLI runner for standalone autonomous agent execution."""
     import sys
+
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Content Octopus Standalone Generator")
     parser.add_argument("--input", type=str, help="Path to transcript or text file")
     parser.add_argument("--url", type=str, help="YouTube video or media URL")
@@ -222,26 +365,38 @@ def run_cli():
     args = parser.parse_args()
 
     engine = ContentOctopus()
+    sample = (
+        "Multi-agent architecture transforms how software is shipped. "
+        "Instead of waiting on manual reviews, autonomous loops test and verify in isolated environments. "
+        "Self-healing workflows detect failures and roll back state automatically."
+    )
 
-    if args.url:
-        bundle = engine.process_youtube_url(args.url, fallback_title=args.title)
-    elif args.input and os.path.exists(args.input):
+    if args.input:
+        if not os.path.exists(args.input):
+            sys.stderr.write(f"Error: Input file '{args.input}' not found.\n")
+            sys.exit(1)
         with open(args.input, "r", encoding="utf-8") as f:
             content = f.read()
         bundle = engine.process_transcript(content, title=args.title)
+    elif args.url:
+        bundle = engine.process_youtube_url(args.url, fallback_title=args.title)
+    elif sys.stdin and not sys.stdin.isatty():
+        stdin_content = sys.stdin.read().strip()
+        if stdin_content:
+            bundle = engine.process_transcript(stdin_content, title=args.title)
+        else:
+            bundle = engine.process_transcript(sample, title=args.title)
     else:
-        # Default fallback test run
-        sample = (
-            "Multi-agent architecture transforms how software is shipped. "
-            "Instead of waiting on manual reviews, autonomous loops test and verify in isolated environments. "
-            "Self-healing workflows detect failures and roll back state automatically."
-        )
         bundle = engine.process_transcript(sample, title=args.title)
 
     if args.output:
+        out_dir = os.path.dirname(os.path.abspath(args.output))
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+
         if args.output.endswith(".json"):
             with open(args.output, "w", encoding="utf-8") as f:
-                json.dump(bundle.to_dict(), f, indent=2)
+                json.dump(bundle.to_dict(), f, ensure_ascii=False, indent=2)
         else:
             with open(args.output, "w", encoding="utf-8") as f:
                 f.write(bundle.to_markdown())
