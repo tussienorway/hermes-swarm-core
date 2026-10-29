@@ -2,6 +2,10 @@
 
 Dette dokumentet definerer reglene for hvordan **Antigravity (AGY)**, **Codex**, **Hermes** og **Grokbot** opererer i dette repoet uten å kreve unødvendig manuell input fra brukeren (Tussie).
 
+## Samordning før skriving (20. oktober 2026)
+
+Følg [AGENTS.md](AGENTS.md) og [den felles post-it-tavlen](coordination/README.md). Egen branch og checkout per skriver; atomisk reservasjon av oppgave/filer/ressurser før kodearbeid. `tasks.json` er en backlog, ikke en lås. Arbeidere fører egne tavlenotater; én integrator oppdaterer felles status og fletter gjennom PR. Ingen direkte push til `main`, force-push eller automatisk overtakelse av foreldede reservasjoner. Beståtte tester gir ikke rett til å overskrive andres arbeid. Denne seksjonen erstatter den eldre claim/commit-flyten nedenfor der de er i konflikt.
+
 ---
 
 ## 1. Hovedprinsipp
@@ -14,11 +18,11 @@ Dette dokumentet definerer reglene for hvordan **Antigravity (AGY)**, **Codex**,
 
 ```mermaid
 flowchart TD
-    Fetch["1. Les swarm_state/tasks.json & finn neste ledige oppgave"] --> Claim["2. Sett task.status = 'in_progress' & task.assigned_to = Agent"]
+    Fetch["1. Les backlog og fersk post-it-tavle"] --> Claim["2. Reserver scope atomisk; egen branch og checkout"]
     Claim --> Work["3. Skriv kode / implementer modulen"]
     Work --> Test["4. Kjør automatisk test / verifisering"]
     Test --> Pass{"Test passed?"}
-    Pass -- "Ja" --> Commit["5. Git commit med tydelig melding & sett task.status = 'completed'"]
+    Pass -- "Ja" --> Commit["5. Eierskapssjekk, commit, PR og overlevering til integrator"]
     Pass -- "Nei" --> Fix["6. Diagnostiser, fiks feil (maks 3 iterasjoner)"]
     Fix --> Test
 ```
