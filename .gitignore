@@ -19,3 +19,10 @@ temp/
 .vscode/
 .idea/
 *.swp
+
+# Local persistent memory (including WAL sidecars)
+*.sqlite3*
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm

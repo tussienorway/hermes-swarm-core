@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "project": "hermes-swarm-core",
-  "last_updated": "2026-10-19T08:14:00Z",
+  "last_updated": "2026-10-20",
   "tasks": [
     {
       "id": "TASK-001",
@@ -9,15 +9,24 @@
       "assigned_to": "AGY",
       "status": "completed",
       "priority": "critical",
-      "deliverables": ["README.md", "SWARM_RULES.md", "tasks.json", ".gitignore"]
+      "deliverables": [
+        "README.md",
+        "SWARM_RULES.md",
+        "tasks.json",
+        ".gitignore"
+      ]
     },
     {
       "id": "TASK-002",
       "title": "Bygge minne-adapter (Honcho / SQLite persistent storage)",
       "assigned_to": "Codex",
-      "status": "pending",
+      "status": "in_progress",
       "priority": "high",
-      "deliverables": ["core/memory/base.py", "core/memory/sqlite_store.py", "tests/test_memory.py"]
+      "deliverables": [
+        "core/memory/base.py",
+        "core/memory/sqlite_store.py",
+        "tests/test_memory.py"
+      ]
     },
     {
       "id": "TASK-003",
@@ -25,7 +34,10 @@
       "assigned_to": "Hermes",
       "status": "pending",
       "priority": "high",
-      "deliverables": ["core/gateways/telegram_router.py", "core/gateways/imessage_gateway.py"]
+      "deliverables": [
+        "core/gateways/telegram_router.py",
+        "core/gateways/imessage_gateway.py"
+      ]
     },
     {
       "id": "TASK-004",
@@ -46,7 +58,10 @@
       "assigned_to": "Hermes",
       "status": "pending",
       "priority": "medium",
-      "deliverables": ["modules/scraper/firecrawl_client.py", "modules/scraper/lead_extractor.py"]
+      "deliverables": [
+        "modules/scraper/firecrawl_client.py",
+        "modules/scraper/lead_extractor.py"
+      ]
     },
     {
       "id": "TASK-006",
@@ -54,7 +69,10 @@
       "assigned_to": "AGY",
       "status": "pending",
       "priority": "high",
-      "deliverables": ["core/scheduler/cron_loop.py", "core/scheduler/turn_budget.py"]
+      "deliverables": [
+        "core/scheduler/cron_loop.py",
+        "core/scheduler/turn_budget.py"
+      ]
     }
   ]
 }
